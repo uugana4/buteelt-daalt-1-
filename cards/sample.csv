@@ -1,0 +1,10 @@
+# Sample flashcard deck. One card per line: "question, answer".
+# Use \, to escape a literal comma inside a field.
+
+What does SRP stand for?, Single Responsibility Principle
+What design pattern encapsulates an interchangeable algorithm?, Strategy
+Which pattern provides a unified interface to a subsystem?, Facade
+What does DRY stand for?, Don't Repeat Yourself
+What pattern lets incompatible interfaces work together?, Adapter
+What is the opposite of coupling?, Cohesion
+Which principle says "program to an interface\, not an implementation"?, Dependency inversion
