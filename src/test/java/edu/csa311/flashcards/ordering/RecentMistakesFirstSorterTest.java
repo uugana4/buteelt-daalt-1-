@@ -40,15 +40,34 @@ class RecentMistakesFirstSorterTest {
         List<CardStatus> result = new RecentMistakesFirstSorter()
             .reorganize(List.of(a, b, c, d));
 
-        assertEquals(List.of("B", "C", "A", "D"), questions(result));
+        assertEquals(List.of("C", "B", "A", "D"), questions(result));
     }
 
     @Test
-    void orderingIsStableWithinEachBucket() {
-        CardStatus a = status("A", false);
+    void mostRecentWrongAnswerComesFirstWithinMistakeBucket() {
+        CardStatus a = new CardStatus(new Card("A", "A-ans"));
         CardStatus b = status("B", true);
-        CardStatus c = status("C", false);
+        CardStatus c = new CardStatus(new Card("C", "C-ans"));
         CardStatus d = status("D", true);
+
+        a.recordAttempt(false, 10L);
+        c.recordAttempt(false, 50L);
+
+        List<CardStatus> result = new RecentMistakesFirstSorter()
+            .reorganize(List.of(a, b, c, d));
+
+        assertEquals(List.of("C", "A", "B", "D"), questions(result));
+    }
+
+    @Test
+    void orderingIsStableWhenRecentMistakeTimestampsAreEqual() {
+        CardStatus a = new CardStatus(new Card("A", "A-ans"));
+        CardStatus b = status("B", true);
+        CardStatus c = new CardStatus(new Card("C", "C-ans"));
+        CardStatus d = status("D", true);
+
+        a.recordAttempt(false, 10L);
+        c.recordAttempt(false, 10L);
 
         List<CardStatus> result = new RecentMistakesFirstSorter()
             .reorganize(List.of(a, b, c, d));
